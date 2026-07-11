@@ -138,6 +138,9 @@ def seed_subjects():
         for s in ['Mathematics', 'English', 'Science', 'Social Studies', 'Kiswahili', 'Agriculture', 'Pre-Technical', 'CRE', 'Creative Arts']:
             db.session.add(Subject(name=s))
         db.session.commit()
+@app.route('/test')
+def test():
+    return "App is working!"
 
 @app.route('/')
 def index():
