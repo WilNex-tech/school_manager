@@ -842,13 +842,19 @@ def marks_import():
         return redirect(url_for('marks_import'))
     return render_template('marks_import.html', exams=ExamType.query.all())
 
-with app.app_context():
-    db.create_all()
-    seed_subjects()
-    create_default_admin()
+import sys
+try:
+    with app.app_context():
+        db.create_all()
+        seed_subjects()
+        create_default_admin()
+        print("Database initialized successfully!")
+except Exception as e:
+    print(f"ERROR during initialization: {e}", file=sys.stderr)
+    raise e
 
 if __name__ == '__main__':
-  app.run(debug=True)
+    app.run()
 
 
 
