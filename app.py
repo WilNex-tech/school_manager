@@ -838,7 +838,11 @@ def marks_import():
         return redirect(url_for('marks_import'))
     return render_template('marks_import.html', exams=ExamType.query.all())
 
+with app.app_context():
+    db.create_all()
+    seed_subjects()
+    create_default_admin()
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all(); seed_subjects(); create_default_admin()
     app.run()
+
